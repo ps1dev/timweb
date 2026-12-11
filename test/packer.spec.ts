@@ -22,7 +22,6 @@ import {
 } from '../src/core/autopack.js';
 import {
   emptyProject,
-  createAsset,
   pixelRect,
   clutRect,
   validate,
@@ -30,28 +29,10 @@ import {
   deserializeProject,
   projectPlacements,
   type Asset,
-  type Project,
 } from '../src/core/project.js';
 import { TimType } from '../src/core/tim.js';
 import { CLUT_X_ALIGN, PAGE_HEIGHT, VRAM_WIDTH } from '../src/core/vram.js';
-
-function rgbaBlocks(w: number, h: number, colors: number): Uint8ClampedArray {
-  const out = new Uint8ClampedArray(w * h * 4);
-  for (let i = 0; i < w * h; i++) {
-    const c = i % colors;
-    out[i * 4] = (c * 37) & 0xff;
-    out[i * 4 + 1] = (c * 91) & 0xff;
-    out[i * 4 + 2] = (c * 143) & 0xff;
-    out[i * 4 + 3] = 255;
-  }
-  return out;
-}
-
-function addAsset(project: Project, name: string, w = 64, h = 64, colors = 8): Asset {
-  const asset = createAsset(name, w, h, rgbaBlocks(w, h, colors), project);
-  project.assets.push(asset);
-  return asset;
-}
+import { addAsset } from './helpers.js';
 
 const box = (x: number, y: number, w: number, h: number): Rect => ({ x, y, w, h });
 
